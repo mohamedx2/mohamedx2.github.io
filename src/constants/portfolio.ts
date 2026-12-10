@@ -164,7 +164,13 @@ export const PORTFOLIO_DATA: PortfolioData = {
       description:
         "The digital hub for LilTech 2026, a one-night student hackathon at Campus EPI organised by GDG on Campus EPI and the ISITCom Google Club. Covers team registration, personal QR badges and check-in, a server-validated Mini-CTF gate, per-track challenges, deadline-enforced submissions, jury scoring and live leaderboards.",
       skills: ["Next.js 16", "Express 5", "Prisma", "PostgreSQL", "Zod Contracts", "Nx", "Role-Based Access"],
-      image: { src: "/projects/liltech.jpg", width: 800, height: 505, position: "left top" },
+      video: {
+        src: "/projects/liltech-demo.mp4",
+        poster: { src: "/projects/liltech-poster.jpg", width: 1280, height: 720 },
+        duration: "2:42",
+        isoDuration: "PT2M42S",
+        uploadDate: "2026-11-20",
+      },
       links: [{ label: "GITHUB", url: "https://github.com/mohamedx2/liltech" }],
     },
     {
