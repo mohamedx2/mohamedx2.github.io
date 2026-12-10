@@ -85,6 +85,18 @@ export default function StructuredData() {
           },
         })),
       },
+      ...PORTFOLIO_DATA.projects
+        .filter((p) => p.video)
+        .map((p) => ({
+          "@type": "VideoObject",
+          name: `${p.title} — demo`,
+          description: p.description,
+          thumbnailUrl: `${SITE_URL}${p.video!.poster.src}`,
+          contentUrl: `${SITE_URL}${p.video!.src}`,
+          uploadDate: p.video!.uploadDate,
+          duration: p.video!.isoDuration,
+          creator: { "@id": personId },
+        })),
     ],
   };
 

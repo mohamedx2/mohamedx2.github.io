@@ -9,6 +9,16 @@ export interface ProjectLink {
   url: string;
 }
 
+export interface ProjectVideo {
+  src: string;
+  poster: Photo;
+  /** Human-readable length, e.g. "3:55". */
+  duration: string;
+  /** ISO 8601 duration for structured data, e.g. "PT3M55S". */
+  isoDuration: string;
+  uploadDate: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -20,6 +30,8 @@ export interface Project {
   skills: string[];
   /** Screenshot. Projects without one get a typographic plate instead. */
   image?: Photo & { fit?: "cover" | "contain"; position?: string };
+  /** Click-to-play demo; shown instead of the image. */
+  video?: ProjectVideo;
   /** Text printed on the plate when there is no screenshot. */
   plate?: string;
   highlight?: boolean;
@@ -121,7 +133,13 @@ export const PORTFOLIO_DATA: PortfolioData = {
       description:
         "Anomaly and attack detection for Linux servers. Two PyTorch LSTMs trained on CIC-IDS2017 (an autoencoder that learns normal traffic and a classifier that names the attack) are served by FastAPI, stored in PostgreSQL, monitored with Prometheus, Loki and Grafana (29 alert rules) and surfaced in a Next.js console. Detection, observability and console are built and verified; the protection engine is next.",
       skills: ["PyTorch LSTM", "CIC-IDS2017", "FastAPI", "PostgreSQL", "Prometheus", "Grafana", "Next.js", "Docker"],
-      plate: "AI—SHIELD",
+      video: {
+        src: "/projects/ai-shield-demo.mp4",
+        poster: { src: "/projects/ai-shield-poster.jpg", width: 1280, height: 720 },
+        duration: "3:55",
+        isoDuration: "PT3M55S",
+        uploadDate: "2026-12-05",
+      },
       links: [{ label: "GITHUB", url: "https://github.com/mohamedx2/ai-shield" }],
     },
     {

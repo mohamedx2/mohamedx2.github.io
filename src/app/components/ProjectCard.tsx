@@ -1,10 +1,15 @@
 import Image from "next/image";
 import type { Project } from "../../constants/portfolio";
 import ProjectTag from "./ProjectTag";
+import ProjectVideo from "./ProjectVideo";
 import { ArrowUpRight } from "./Icons";
 
 function ProjectVisual({ project, priority }: { project: Project; priority?: boolean }) {
   const { image } = project;
+
+  if (project.video) {
+    return <ProjectVideo video={project.video} title={project.title} />;
+  }
 
   if (!image) {
     return (
