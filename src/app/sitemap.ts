@@ -1,12 +1,14 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "../constants/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://www.mohamedalihamroun.me',
+      url: SITE_URL,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: "monthly",
       priority: 1,
+      images: [`${SITE_URL}/profile.jpg`, `${SITE_URL}/social-card.jpg`],
     },
   ];
 }

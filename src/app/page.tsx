@@ -1,213 +1,156 @@
-﻿import React from 'react';
-import { PORTFOLIO_DATA } from '../constants/portfolio';
-import ReelVideo from './components/ReelVideo';
-import ProjectTag from './components/ProjectTag';
-import StructuredData from './components/StructuredData';
+﻿import Image from "next/image";
+import { PORTFOLIO_DATA } from "../constants/portfolio";
+import { SITE_TITLE } from "../constants/site";
+import MastheadActions from "./components/MastheadActions";
+import ProjectCard from "./components/ProjectCard";
+import ReelVideo from "./components/ReelVideo";
+import SectionNav from "./components/SectionNav";
+import StructuredData from "./components/StructuredData";
+import { ArrowUpRight } from "./components/Icons";
+
+const SIDEBAR_IMG_SIZES = "(min-width: 1024px) 360px, (min-width: 768px) 80vw, 100vw";
+
+function SectionLabel({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="mb-4 inline-block bg-primary px-2 py-1 font-label-caps text-label-caps text-on-primary">
+      {children}
+    </h2>
+  );
+}
 
 export default function Home() {
-  const { header, profile, projects, education, achievements, hackathons, openSource, technicalLedger, focusAreas, socials, copyright, footerTags } = PORTFOLIO_DATA;
+  const { header, profile, projects, education, achievements, hackathons, openSource, technicalLedger, focusAreas, socials, copyright, footerTags } =
+    PORTFOLIO_DATA;
 
   return (
     <>
       <StructuredData />
-      <header className="bg-surface docked full-width top-0 border-b border-primary py-6 flex flex-col items-center justify-center w-full px-margin-desktop max-w-container-max mx-auto">
-        <div className="flex items-center justify-between w-full mb-4">
+
+      <header className="mx-auto flex w-full max-w-container-max flex-col items-center justify-center px-margin-mobile py-6 md:px-margin-desktop">
+        <div className="mb-4 flex w-full items-center justify-between">
           <span className="font-label-caps text-label-caps text-secondary">ESTABLISHED {header.established}</span>
-          <div className="flex gap-4">
-            <button className="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">share</button>
-            <button className="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">print</button>
-          </div>
+          <MastheadActions title={SITE_TITLE} />
         </div>
-        <h1 className="font-display-lg text-display-lg text-primary uppercase tracking-tighter text-center">{header.title}</h1>
-        <div className="w-full border-y border-primary py-2 mt-4 flex justify-between items-center px-4">
+        <p className="reveal text-center font-display-lg text-5xl font-bold uppercase leading-none tracking-tighter text-primary sm:text-6xl md:text-display-lg">
+          {header.title}
+        </p>
+        <div className="mt-4 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-1 border-y border-primary px-4 py-2 sm:justify-between">
           <span className="font-label-caps text-label-caps text-primary">{header.edition}</span>
           <span className="font-label-caps text-label-caps text-primary">{header.volume}</span>
           <span className="font-label-caps text-label-caps text-primary">{header.location}</span>
         </div>
       </header>
 
-      <main className="max-w-container-max mx-auto px-margin-desktop mt-stack-lg">
+      <SectionNav />
+
+      <main id="main" className="mx-auto mt-stack-md max-w-container-max px-margin-mobile md:mt-stack-lg md:px-margin-desktop">
         <div className="newspaper-grid">
-          {/* Left Column: Profile & About */}
-          <div className="col-span-12 lg:col-span-8 space-y-gutter">
-            <section className="border-b border-primary pb-stack-md">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-                <div className="relative group">
-                  <img alt={profile.name} className="w-full h-auto border border-primary grayscale hover:grayscale-0 transition-all duration-500" src={profile.imageSrc} />
-                  <p className="font-label-caps text-[10px] mt-2 italic uppercase">{profile.imageCaption}</p>
-                </div>
+          {/* Left column: profile, about, projects */}
+          <div className="col-span-12 space-y-gutter lg:col-span-8">
+            <section id="front-page" aria-label="Profile" className="border-b border-primary pb-stack-md">
+              <div className="grid grid-cols-1 gap-gutter md:grid-cols-2">
+                <figure className="group relative">
+                  <Image
+                    src={profile.image.src}
+                    alt={`Portrait of ${profile.name.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}`}
+                    width={profile.image.width}
+                    height={profile.image.height}
+                    priority
+                    sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                    className="press-photo h-auto w-full border border-primary"
+                  />
+                  <figcaption className="mt-2 font-label-caps text-[10px] uppercase italic">{profile.imageCaption}</figcaption>
+                </figure>
                 <div className="flex flex-col justify-center">
-                  <span className="font-label-caps text-label-caps text-primary bg-primary text-on-primary px-2 py-1 inline-block mb-4 w-fit">{profile.breakingText}</span>
-                  <h2 className="font-display-lg text-[48px] leading-tight mb-4">{profile.name}</h2>
-                  <p className="font-headline-md text-headline-md leading-snug border-t border-primary pt-4">{profile.title}</p>
+                  <span className="mb-4 inline-block w-fit bg-primary px-2 py-1 font-label-caps text-label-caps text-on-primary">{profile.breakingText}</span>
+                  <h1 className="mb-4 font-display-lg text-4xl font-bold leading-tight sm:text-5xl">{profile.name}</h1>
+                  <p className="border-t border-primary pt-4 font-headline-md text-2xl leading-snug sm:text-headline-md">{profile.title}</p>
+                  <a
+                    href="#contact"
+                    className="no-print mt-6 inline-flex w-fit items-center gap-2 border border-primary px-4 py-2 font-label-caps text-label-caps transition-colors hover:bg-primary hover:text-on-primary"
+                  >
+                    GET IN TOUCH <ArrowUpRight />
+                  </a>
                 </div>
               </div>
             </section>
 
-            <section className="columns-1 md:columns-2 gap-stack-md space-y-gutter border-b border-primary pb-stack-lg">
+            <section aria-label="About" className="columns-1 gap-stack-md space-y-gutter border-b border-primary pb-stack-lg md:columns-2">
               {profile.paragraphs.map((p, idx) => (
-                <p key={idx} className={`${idx === 0 ? 'drop-cap ' : ''}font-body-lg text-body-lg text-justify leading-relaxed`}>
+                <p key={idx} className={`${idx === 0 ? "drop-cap " : ""}text-justify font-body-lg text-body-lg leading-relaxed hyphens-auto`}>
                   {p}
                 </p>
               ))}
-              <blockquote className="font-quote text-quote italic border-l-4 border-primary pl-4 my-6">
-                &ldquo;{profile.quote}&rdquo;
-              </blockquote>
+              <blockquote className="my-6 border-l-4 border-primary pl-4 font-quote text-quote italic">&ldquo;{profile.quote}&rdquo;</blockquote>
             </section>
 
-            {/* Featured Projects */}
-            <section>
-              <div className="flex items-center gap-4 mb-stack-md">
-                <h3 className="font-label-caps text-label-caps bg-primary text-on-primary px-4 py-2">LATEST DISPATCHES: FEATURED PROJECTS</h3>
-                <div className="flex-grow border-t border-primary"></div>
+            <section aria-labelledby="projects">
+              <div className="mb-stack-md flex items-center gap-4">
+                <h2 id="projects" className="bg-primary px-4 py-2 font-label-caps text-label-caps text-on-primary">
+                  LATEST DISPATCHES: FEATURED PROJECTS
+                </h2>
+                <div className="flex-grow border-t border-primary" aria-hidden />
               </div>
 
               <div className="space-y-gutter">
                 {projects.map((project, idx) => (
-                  <div key={project.id} className={`newspaper-grid border-b ${idx === projects.length - 1 ? 'border-primary' : 'border-outline-variant'} pb-stack-md group ${project.highlight ? 'bg-surface-container-low p-4' : ''}`}>
-                    
-                    {project.reverseLayout ? (
-                      <>
-                        <div className="col-span-12 md:col-span-6 flex flex-col justify-between order-2 md:order-1">
-                          <div>
-                            <div className="flex justify-between items-start">
-                              <h4 className="font-headline-md text-headline-md">{project.title}</h4>
-                              <ProjectTag tag={project.tag} highlight={project.highlight} />
-                            </div>
-                            <p className="mt-2 font-body-md text-on-surface-variant">{project.description}</p>
-                          </div>
-                          <div className="flex flex-wrap gap-2 mt-4">
-                            {project.skills.map(skill => (
-                              <span key={skill} className="font-mono text-[11px] bg-surface-container px-2 py-0.5 border border-outline-variant">{skill}</span>
-                            ))}
-                          </div>
-                          {project.links && (
-                            <div className="flex gap-3 mt-3">
-                              {project.links.map((link) => (
-                                <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="font-label-caps text-[10px] border border-primary px-2 py-0.5 hover:bg-primary hover:text-on-primary transition-colors">
-                                  {link.label} →
-                                </a>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                        <div className="col-span-12 md:col-span-6 order-1 md:order-2 flex items-start">
-                          <img alt={project.title} className={`border border-primary grayscale group-hover:grayscale-0 transition-all ${project.imageClass || 'w-full aspect-[4/3] object-cover object-center'}`} src={project.imageSrc || ""} />
-                        </div>
-                      </>
-                    ) : project.highlight ? (
-                      <>
-                        <div className="col-span-12 md:col-span-4">
-                          <img alt={project.title} className={`border border-primary grayscale group-hover:grayscale-0 transition-all ${project.imageClass || 'w-full aspect-video object-cover object-center'}`} src={project.imageSrc || ""} />
-                          {project.badge && <p className="font-label-caps text-[9px] mt-2 italic text-center">{project.badge}</p>}
-                        </div>
-                        <div className="col-span-12 md:col-span-8 flex flex-col justify-between">
-                          <div>
-                            <div className="flex justify-between items-start">
-                              <h4 className="font-headline-md text-headline-md">{project.title}</h4>
-                              <span className="font-label-caps text-[10px] border border-primary px-2 bg-primary text-on-primary">{project.tag}</span>
-                            </div>
-                            <p className="mt-2 font-body-md text-on-surface-variant">{project.description}</p>
-                          </div>
-                          <div className="flex flex-wrap gap-2 mt-4">
-                            {project.skills.map(skill => (
-                              <span key={skill} className="font-mono text-[11px] bg-surface-container px-2 py-0.5 border border-outline-variant">{skill}</span>
-                            ))}
-                          </div>
-                          {project.links && (
-                            <div className="flex gap-3 mt-3">
-                              {project.links.map((link) => (
-                                <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="font-label-caps text-[10px] border border-primary px-2 py-0.5 hover:bg-primary hover:text-on-primary transition-colors">
-                                  {link.label} →
-                                </a>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="col-span-12 md:col-span-6 flex items-start">
-                          <img alt={project.title} className={`border border-primary grayscale group-hover:grayscale-0 transition-all ${project.imageClass || 'w-full aspect-[4/3] object-cover object-center'}`} src={project.imageSrc || ""} />
-                        </div>
-                        <div className="col-span-12 md:col-span-6 flex flex-col justify-between">
-                          <div>
-                            <div className="flex justify-between items-start">
-                              <h4 className="font-headline-md text-headline-md">{project.title}</h4>
-                              <ProjectTag tag={project.tag} highlight={project.highlight} />
-                            </div>
-                            <p className="mt-2 font-body-md text-on-surface-variant">{project.description}</p>
-                          </div>
-                          <div className="flex flex-wrap gap-2 mt-4">
-                            {project.skills.map(skill => (
-                              <span key={skill} className="font-mono text-[11px] bg-surface-container px-2 py-0.5 border border-outline-variant">{skill}</span>
-                            ))}
-                          </div>
-                          {project.links && (
-                            <div className="flex gap-3 mt-3">
-                              {project.links.map((link) => (
-                                <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="font-label-caps text-[10px] border border-primary px-2 py-0.5 hover:bg-primary hover:text-on-primary transition-colors">
-                                  {link.label} →
-                                </a>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </>
-                    )}
-                  </div>
+                  <ProjectCard key={project.id} project={project} index={idx} isLast={idx === projects.length - 1} />
                 ))}
               </div>
             </section>
           </div>
 
-          {/* Right Column: Skills, Education & More */}
-          <aside className="col-span-12 lg:col-span-4 lg:rule-left lg:pl-gutter space-y-stack-lg">
-            {/* Academic Record — Education */}
-            <section className="border border-primary p-4 bg-surface-container">
-              <h3 className="font-label-caps text-label-caps border-b border-primary mb-4 pb-1">ACADEMIC RECORD</h3>
+          {/* Right column: record, awards, skills */}
+          <aside className="col-span-12 space-y-stack-lg lg:col-span-4 lg:border-l lg:border-primary lg:pl-gutter">
+            <section aria-labelledby="education" className="border border-primary bg-surface-container p-4">
+              <h2 id="education" className="mb-4 border-b border-primary pb-1 font-label-caps text-label-caps">
+                ACADEMIC RECORD
+              </h2>
               <div className="space-y-4">
                 {education.map((edu, idx) => (
-                  <div key={idx} className={idx < education.length - 1 ? "border-b border-outline-variant pb-4" : ""}>
-                    <p className="font-label-caps text-[10px] text-on-secondary-container">INSTITUTION</p>
-                    <p className="font-headline-md text-lg font-bold uppercase">{edu.institution}</p>
+                  <div key={edu.institution} className={idx < education.length - 1 ? "border-b border-outline-variant pb-4" : ""}>
+                    <p className="font-label-caps text-[10px] text-on-secondary-container">INSTITUTION{edu.date ? ` • ${edu.date}` : ""}</p>
+                    <h3 className="font-headline-md text-lg font-bold uppercase">{edu.institution}</h3>
                     <p className="font-body-md italic">{edu.location}</p>
-                    <p className="font-body-md mt-1">{edu.degree}</p>
+                    <p className="mt-1 font-body-md">{edu.degree}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Achievements & Certifications */}
-            <section className="border-t-2 border-primary pt-4">
-              <h3 className="font-label-caps text-label-caps bg-primary text-on-primary px-2 py-1 mb-4 inline-block">ACHIEVEMENTS &amp; CERTIFICATIONS</h3>
+            <section aria-labelledby="achievements" className="border-t-2 border-primary pt-4">
+              <SectionLabel id="achievements">ACHIEVEMENTS &amp; CERTIFICATIONS</SectionLabel>
               <div className="space-y-6">
-                {achievements.map((group, idx) => (
-                  <div key={idx} className="border-b border-outline pb-4">
-                    <p className="font-label-caps text-[10px] mb-3">{group.category}</p>
-                    <div className="space-y-3">
-                      {group.items.map((item, i) => (
-                        <div key={i}>
-                          <p className="font-headline-md text-sm font-bold">{item.title}</p>
-                          {'date' in item && item.date && (
-                            <p className="font-label-caps text-[9px] text-on-secondary-container">{item.date}</p>
+                {achievements.map((group) => (
+                  <div key={group.category} className="border-b border-outline pb-4">
+                    <p className="mb-3 font-label-caps text-[10px]">{group.category}</p>
+                    <div className="space-y-5">
+                      {group.items.map((item) => (
+                        <div key={item.title} className="group">
+                          <h3 className="font-headline-md text-sm font-bold">{item.title}</h3>
+                          {item.date && <p className="font-label-caps text-[9px] text-on-secondary-container">{item.date}</p>}
+                          <p className="mt-1 font-body-md text-[13px] text-on-surface-variant">{item.description}</p>
+                          {item.image && (
+                            <Image
+                              src={item.image.src}
+                              alt={item.title}
+                              width={item.image.width}
+                              height={item.image.height}
+                              sizes={SIDEBAR_IMG_SIZES}
+                              className="press-photo mt-2 h-auto w-full border border-primary"
+                            />
                           )}
-                          <p className="font-body-md text-[13px] text-on-surface-variant mt-1">{item.description}</p>
-                          {'image' in item && (item as { image?: string }).image && (
-                            <img src={(item as { image: string }).image} alt={item.title} className="mt-2 w-full border border-primary grayscale hover:grayscale-0 transition-all" />
-                          )}
-                          {'link' in item && (item as { link?: string }).link && (
-                            <a href={(item as { link: string }).link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-1 font-label-caps text-[10px] border border-primary px-2 py-0.5 hover:bg-primary hover:text-on-primary transition-colors">
-                              VIEW BADGE →
+                          {item.link && (
+                            <a
+                              href={item.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-2 inline-flex items-center gap-1 border border-primary px-2 py-0.5 font-label-caps text-[10px] transition-colors hover:bg-primary hover:text-on-primary"
+                            >
+                              VIEW BADGE <ArrowUpRight />
                             </a>
                           )}
-                          {'video' in item && item.video ? (
-                            <ReelVideo src={item.video} title={item.title} />
-                          ) : 'video' in item ? (
-                            <div className="mt-2 w-full aspect-video border border-dashed border-outline-variant flex items-center justify-center">
-                              <span className="font-label-caps text-[9px] text-secondary">[VIDEO PLACEHOLDER]</span>
-                            </div>
-                          ) : null}
+                          {item.video && <ReelVideo src={item.video} title={item.title} />}
                         </div>
                       ))}
                     </div>
@@ -216,115 +159,135 @@ export default function Home() {
               </div>
             </section>
 
-            {/* Hackathons & Competitions */}
-            <section className="border-t-2 border-primary pt-4">
-              <h3 className="font-label-caps text-label-caps bg-primary text-on-primary px-2 py-1 mb-4 inline-block">HACKATHONS &amp; COMPETITIONS</h3>
-              <div className="space-y-3">
-                {hackathons.map((h, idx) => (
-                  <div key={idx} className="border-b border-outline-variant pb-3">
+            <section aria-labelledby="hackathons" className="border-t-2 border-primary pt-4">
+              <SectionLabel id="hackathons">HACKATHONS &amp; COMPETITIONS</SectionLabel>
+              <ol className="space-y-3">
+                {hackathons.map((h) => (
+                  <li key={h.event} className="group border-b border-outline-variant pb-3">
                     <div className="flex items-start gap-3">
-                      <span className="font-display-lg text-xl leading-none min-w-[36px]">{h.place}</span>
+                      <span className="min-w-[44px] font-display-lg text-xl leading-none">{h.place}</span>
                       <div className="flex-1">
-                        <p className="font-headline-md text-sm font-bold">{h.event}</p>
+                        <h3 className="font-headline-md text-sm font-bold">{h.event}</h3>
                         {h.org && <p className="font-label-caps text-[9px] text-on-secondary-container">{h.org}</p>}
                         {h.date && <p className="font-label-caps text-[9px] text-secondary">{h.date}</p>}
                       </div>
                     </div>
-                    {h.image ? (
-                      <img src={h.image} alt={h.event} className="mt-2 w-full aspect-video object-cover border border-primary grayscale hover:grayscale-0 transition-all" />
-                    ) : (
-                      <div className="mt-2 w-full aspect-video border border-dashed border-outline-variant flex items-center justify-center">
-                        <span className="font-label-caps text-[9px] text-secondary">[PHOTO PLACEHOLDER]</span>
-                      </div>
+                    {h.image && (
+                      <Image
+                        src={h.image.src}
+                        alt={`${h.event}: ${h.place.toLowerCase()} place`}
+                        width={h.image.width}
+                        height={h.image.height}
+                        sizes={SIDEBAR_IMG_SIZES}
+                        className="press-photo mt-2 aspect-video w-full border border-primary object-cover"
+                      />
                     )}
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </section>
 
-            {/* Open Source Contributions */}
-            <section className="border-t-2 border-primary pt-4">
-              <h3 className="font-label-caps text-label-caps bg-primary text-on-primary px-2 py-1 mb-4 inline-block">OPEN SOURCE CONTRIBUTIONS</h3>
-              <div className="flex flex-wrap gap-2">
-                {openSource.map((project, idx) => (
-                  <a key={idx} href={project.url} target="_blank" rel="noopener noreferrer" className="border border-primary px-2 py-1 font-label-caps text-[10px] hover:bg-primary hover:text-on-primary transition-colors">
-                    {project.name} →
-                  </a>
+            <section aria-labelledby="open-source" className="border-t-2 border-primary pt-4">
+              <SectionLabel id="open-source">OPEN SOURCE</SectionLabel>
+              <ul className="flex flex-wrap gap-2">
+                {openSource.map((project) => (
+                  <li key={project.name}>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 border border-primary px-2 py-1 font-label-caps text-[10px] transition-colors hover:bg-primary hover:text-on-primary"
+                    >
+                      {project.name} <ArrowUpRight />
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
 
-            {/* Technical Ledger */}
-            <section>
-              <h3 className="font-label-caps text-label-caps bg-primary text-on-primary px-2 py-1 mb-4 inline-block">TECHNICAL LEDGER</h3>
+            <section aria-labelledby="skills">
+              <SectionLabel id="skills">TECHNICAL LEDGER</SectionLabel>
               <div className="space-y-6">
-                {technicalLedger.map((item, idx) => (
-                  <div key={idx} className="border-b border-outline pb-2">
-                    <p className="font-label-caps text-[10px] mb-2">{item.category}</p>
-                    <div className="flex flex-wrap gap-1">
-                      {item.skills.map(skill => (
-                        <span key={skill} className="border border-primary px-2 py-0.5 font-label-caps text-[10px]">
+                {technicalLedger.map((item) => (
+                  <div key={item.category} className="border-b border-outline pb-2">
+                    <h3 className="mb-2 font-label-caps text-[10px]">{item.category}</h3>
+                    <ul className="flex flex-wrap gap-1">
+                      {item.skills.map((skill) => (
+                        <li key={skill} className="border border-primary px-2 py-0.5 font-label-caps text-[10px]">
                           {skill}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Focus Areas Bulletin */}
-            <section className="border-t-2 border-primary pt-4">
-              <h3 className="font-headline-md text-xl mb-4 italic">Editor&apos;s Focus</h3>
+            <section aria-labelledby="focus" className="border-t-2 border-primary pt-4">
+              <h2 id="focus" className="mb-4 font-headline-md text-xl italic">
+                Editor&apos;s Focus
+              </h2>
               <ul className="space-y-4">
-                {focusAreas.map((area, idx) => (
-                  <li key={idx} className="flex items-start gap-4">
+                {focusAreas.map((area) => (
+                  <li key={area.number} className="flex items-start gap-4">
                     <span className="font-display-lg text-2xl leading-none">{area.number}</span>
                     <div>
-                      <h5 className="font-label-caps text-[11px]">{area.title}</h5>
-                      <p className="text-sm font-body-md">{area.description}</p>
+                      <h3 className="font-label-caps text-[11px]">{area.title}</h3>
+                      <p className="font-body-md text-sm">{area.description}</p>
                     </div>
                   </li>
                 ))}
               </ul>
             </section>
 
-            {/* Technical Snippet Accent */}
-            <div className="bg-primary-container p-4 text-on-primary-container font-mono text-[10px] leading-relaxed">
-              <div className="flex gap-2 mb-2">
-                <div className="w-2 h-2 rounded-full bg-red-500"></div>
-                <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
-                <div className="w-2 h-2 rounded-full bg-green-500"></div>
+            <div className="bg-primary-container p-4 font-mono text-[10px] leading-relaxed text-on-primary-container" aria-label="Code excerpt from the Baraqex reactivity core">
+              <div className="mb-2 flex gap-2" aria-hidden>
+                <div className="h-2 w-2 rounded-full bg-red-500" />
+                <div className="h-2 w-2 rounded-full bg-yellow-500" />
+                <div className="h-2 w-2 rounded-full bg-green-500" />
               </div>
-              <p className="text-on-tertiary-container">{'// BARAQEX_CORE.ts'}</p>
-              <p className="text-primary-fixed">export const reactive = (target) =&gt; {'{'}</p>
-              <p className="pl-4">return new Proxy(target, {'{'}</p>
-              <p className="pl-8">set(obj, prop, val) {'{'}</p>
-              <p className="pl-12">const result = Reflect.set(...arguments);</p>
-              <p className="pl-12">triggerReRender();</p>
-              <p className="pl-12">return result;</p>
-              <p className="pl-8">{'}'}</p>
-              <p className="pl-4">{'}'});</p>
-              <p className="text-primary-fixed">{'}'};</p>
+              <pre className="whitespace-pre-wrap">
+                <code>
+                  <span className="text-on-tertiary-container">{"// BARAQEX_CORE.ts\n"}</span>
+                  <span className="text-primary-fixed">{"export const reactive = (target) => {\n"}</span>
+                  {"  return new Proxy(target, {\n    set(obj, prop, val) {\n      const result = Reflect.set(...arguments);\n      triggerReRender();\n      return result;\n    }\n  });\n"}
+                  <span className="text-primary-fixed">{"};"}</span>
+                </code>
+              </pre>
             </div>
           </aside>
         </div>
       </main>
 
-      <footer className="bg-surface full-width bottom-0 border-t border-primary mt-stack-lg py-12 flex flex-col items-center gap-stack-md w-full px-margin-desktop max-w-container-max mx-auto text-center">
-        <div className="flex gap-stack-md mb-4 border-b border-outline-variant pb-4 w-full justify-center">
-          {socials.map((social, idx) => (
-            <a key={idx} className="font-label-caps text-label-caps text-primary hover:underline decoration-1" href={social.url}>{social.name}</a>
+      <footer
+        id="contact"
+        className="mx-auto mt-stack-lg flex w-full max-w-container-max flex-col items-center gap-stack-md border-t border-primary px-margin-mobile py-12 text-center md:px-margin-desktop"
+      >
+        <h2 className="font-display-lg text-3xl italic">Letters to the Editor</h2>
+        <p className="max-w-xl font-body-md text-on-surface-variant">
+          Open to engineering roles, collaborations and speaking invitations. The fastest way to reach me is LinkedIn or GitHub.
+        </p>
+        <ul className="mb-4 flex w-full flex-wrap justify-center gap-x-stack-md gap-y-3 border-b border-outline-variant pb-4">
+          {socials.map((social) => (
+            <li key={social.name}>
+              <a
+                className="inline-flex items-center gap-1 font-label-caps text-label-caps text-primary decoration-1 underline-offset-4 hover:underline"
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer me"
+              >
+                {social.name} <ArrowUpRight />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
         <p className="font-label-caps text-label-caps font-bold">{copyright}</p>
-        <div className="flex gap-6 mt-2">
-          {footerTags.map((tag, idx) => (
-            <span key={idx} className="font-body-md text-sm text-secondary">{tag}</span>
+        <div className="mt-2 flex flex-wrap justify-center gap-x-6 gap-y-1">
+          {footerTags.map((tag) => (
+            <span key={tag} className="font-body-md text-sm text-secondary">
+              {tag}
+            </span>
           ))}
-        </div>
-        <div className="mt-8 opacity-50">
-          <span className="material-symbols-outlined text-[48px]">newspaper</span>
         </div>
       </footer>
     </>

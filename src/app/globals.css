@@ -1,31 +1,161 @@
-﻿@tailwind base;
-@tailwind components;
-@tailwind utilities;
+﻿@import "tailwindcss";
+
+/* Design tokens: monochrome broadsheet. Fonts come from next/font (see layout.tsx). */
+@theme {
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1b1b1b;
+  --color-on-primary-container: #848484;
+  --color-primary-fixed: #e2e2e2;
+  --color-secondary: #515f74;
+  --color-on-secondary-container: #57657a;
+  --color-on-tertiary-container: #768599;
+  --color-background: #f9f9f9;
+  --color-on-background: #1a1c1c;
+  --color-surface: #f9f9f9;
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #4c4546;
+  --color-surface-container-low: #f3f3f4;
+  --color-surface-container: #eeeeee;
+  --color-surface-container-high: #e8e8e8;
+  --color-outline: #7e7576;
+  --color-outline-variant: #cfc4c5;
+
+  --font-display-lg: var(--font-serif), "Libre Caslon Text", Georgia, serif;
+  --font-headline-md: var(--font-serif), "Libre Caslon Text", Georgia, serif;
+  --font-quote: var(--font-serif), "Libre Caslon Text", Georgia, serif;
+  --font-body-md: var(--font-sans), "Hanken Grotesk", system-ui, sans-serif;
+  --font-body-lg: var(--font-sans), "Hanken Grotesk", system-ui, sans-serif;
+  --font-label-caps: var(--font-label), "Work Sans", system-ui, sans-serif;
+  --font-mono: var(--font-code), "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 700;
+  --text-headline-md: 32px;
+  --text-headline-md--line-height: 1.2;
+  --text-headline-md--font-weight: 600;
+  --text-quote: 24px;
+  --text-quote--line-height: 1.4;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.5;
+  --text-label-caps: 12px;
+  --text-label-caps--line-height: 1;
+  --text-label-caps--letter-spacing: 0.1em;
+  --text-label-caps--font-weight: 600;
+
+  --spacing-gutter: 24px;
+  --spacing-stack-sm: 8px;
+  --spacing-stack-md: 24px;
+  --spacing-stack-lg: 64px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 48px;
+  --container-container-max: 1200px;
+
+  --radius: 0;
+}
 
 @layer base {
-  .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
   .newspaper-grid {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 24px;
   }
-  .col-span-8 { grid-column: span 8; }
-  .col-span-4 { grid-column: span 4; }
-  .rule-top { border-top: 1px solid #000; }
-  .rule-bottom { border-bottom: 1px solid #000; }
-  .rule-left { border-left: 1px solid #000; }
+
   .drop-cap::first-letter {
     float: left;
-    font-family: inherit;
+    font-family: var(--font-display-lg);
     font-size: 4.5rem;
     line-height: 1;
     padding-right: 12px;
     font-weight: 700;
-    color: #000;
+    color: var(--color-primary);
+  }
+
+  /* Press-photo treatment: grayscale until hovered or focused; full colour on touch screens. */
+  .press-photo {
+    filter: grayscale(1);
+    transition: filter 500ms ease;
+  }
+  .group:hover .press-photo,
+  .group:focus-within .press-photo,
+  .press-photo:hover {
+    filter: grayscale(0);
+  }
+  @media (hover: none) {
+    .press-photo {
+      filter: grayscale(0);
+    }
+  }
+
+  /* Typographic plate used when a project has no screenshot. */
+  .press-plate {
+    background-color: var(--color-primary-container);
+    background-image:
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 6px);
+    color: var(--color-on-primary);
+  }
+
+  .reveal {
+    animation: reveal 700ms ease both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .press-photo {
+    filter: none;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9px;
+    word-break: break-all;
   }
 }

@@ -1,18 +1,16 @@
-"use client";
-
 export default function ProjectTag({ tag, highlight }: { tag: string; highlight?: boolean }) {
   if (highlight) {
     return (
-      <span className="inline-flex items-center gap-1.5 font-label-caps text-[9px] tracking-widest bg-primary text-on-primary px-3 py-1 uppercase">
-        <span className="w-1.5 h-1.5 rounded-full bg-on-primary animate-pulse" />
+      <span className="inline-flex shrink-0 items-center gap-1.5 bg-primary px-3 py-1 font-label-caps text-[9px] uppercase tracking-widest text-on-primary">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-on-primary" aria-hidden />
         {tag}
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center font-label-caps text-[9px] tracking-widest border border-primary px-3 py-1 uppercase relative overflow-hidden">
-      <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary" />
+    <span className="relative inline-flex shrink-0 items-center overflow-hidden border border-primary px-3 py-1 font-label-caps text-[9px] uppercase tracking-widest">
+      <span className="absolute bottom-0 left-0 top-0 w-[3px] bg-primary" aria-hidden />
       <span className="pl-1.5">{tag}</span>
     </span>
   );

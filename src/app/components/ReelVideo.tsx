@@ -1,42 +1,64 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { PlayIcon, VolumeOffIcon, VolumeOnIcon } from "./Icons";
 
+/**
+ * Vertical "reel" player. Loads nothing until it scrolls into view, plays only while visible,
+ * and does not autoplay when the visitor prefers reduced motion.
+ */
 export default function ReelVideo({ src, title }: { src: string; title: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(true);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
+  const userPaused = useRef(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const onTimeUpdate = () => {
-      if (video.duration) {
-        setProgress((video.currentTime / video.duration) * 100);
-      }
-    };
+    const onTime = () => video.duration && setProgress((video.currentTime / video.duration) * 100);
+    const onPlay = () => setPaused(false);
+    const onPause = () => setPaused(true);
+    video.addEventListener("timeupdate", onTime);
+    video.addEventListener("play", onPlay);
+    video.addEventListener("pause", onPause);
 
-    video.addEventListener("timeupdate", onTimeUpdate);
-    return () => video.removeEventListener("timeupdate", onTimeUpdate);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!reduceMotion && !userPaused.current) video.play().catch(() => {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("timeupdate", onTime);
+      video.removeEventListener("play", onPlay);
+      video.removeEventListener("pause", onPause);
+    };
   }, []);
 
-  const togglePause = () => {
+  const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      video.play();
-      setPaused(false);
+      userPaused.current = false;
+      video.play().catch(() => {});
     } else {
+      userPaused.current = true;
       video.pause();
-      setPaused(true);
     }
   };
 
-  const toggleMute = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const toggleMute = () => {
     const video = videoRef.current;
     if (!video) return;
     video.muted = !video.muted;
@@ -44,56 +66,52 @@ export default function ReelVideo({ src, title }: { src: string; title: string }
   };
 
   return (
-    <div
-      className="mt-2 relative overflow-hidden border border-primary cursor-pointer group"
-      onClick={togglePause}
-    >
+    <figure className="no-print relative mt-2 overflow-hidden border border-primary">
       <video
         ref={videoRef}
         src={src}
-        autoPlay
         loop
-        muted={muted}
+        muted
         playsInline
-        className="w-full aspect-[9/16] max-h-[360px] object-cover"
+        preload="none"
+        aria-label={title}
+        className="aspect-[9/16] max-h-[360px] w-full bg-primary-container object-cover"
       />
 
-      {/* Top bar — REEL badge + mute */}
-      <div className="absolute top-0 left-0 right-0 flex items-center justify-between p-2 bg-gradient-to-b from-black/50 to-transparent">
-        <div className="flex items-center gap-1 bg-primary/90 text-on-primary px-2 py-0.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-          <span className="font-label-caps text-[8px] tracking-wider">REEL</span>
-        </div>
-        <button
-          onClick={toggleMute}
-          className="w-7 h-7 flex items-center justify-center bg-black/50 text-white hover:bg-black/70 transition-colors"
-        >
-          <span className="material-symbols-outlined text-[16px]">
-            {muted ? "volume_off" : "volume_up"}
+      <button
+        type="button"
+        onClick={togglePlay}
+        aria-label={paused ? `Play video: ${title}` : `Pause video: ${title}`}
+        className="absolute inset-0 flex items-center justify-center"
+      >
+        {paused && (
+          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur-sm">
+            <PlayIcon width={28} height={28} />
           </span>
+        )}
+      </button>
+
+      <div className="pointer-events-none absolute left-0 right-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/50 to-transparent p-2">
+        <span className="flex items-center gap-1 bg-primary/90 px-2 py-0.5 text-on-primary">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" aria-hidden />
+          <span className="font-label-caps text-[8px] tracking-wider">REEL</span>
+        </span>
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={muted ? "Unmute video" : "Mute video"}
+          className="pointer-events-auto flex h-8 w-8 items-center justify-center bg-black/50 text-white transition-colors hover:bg-black/70"
+        >
+          {muted ? <VolumeOffIcon width={16} height={16} /> : <VolumeOnIcon width={16} height={16} />}
         </button>
       </div>
 
-      {/* Pause overlay */}
-      {paused && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-          <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
-            <span className="material-symbols-outlined text-white text-[28px] ml-1">play_arrow</span>
-          </div>
+      <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-2 pb-2 pt-8">
+        <p className="mb-1.5 font-label-caps text-[9px] text-white/80">{title}</p>
+        <div className="h-[2px] w-full overflow-hidden bg-white/20" aria-hidden>
+          <div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${progress}%` }} />
         </div>
-      )}
-
-      {/* Bottom — title + progress bar */}
-      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pt-8 pb-2 px-2">
-        <p className="font-label-caps text-[9px] text-white/80 mb-1.5">{title}</p>
-        <div className="w-full h-[2px] bg-white/20 overflow-hidden">
-          <div
-            ref={progressRef}
-            className="h-full bg-white transition-[width] duration-200 ease-linear"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   );
 }
