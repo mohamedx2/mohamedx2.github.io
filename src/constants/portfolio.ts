@@ -340,7 +340,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     { category: "LANGUAGES", skills: ["GO", "TYPESCRIPT", "NODE.JS", "PYTHON", "NIM", "RUST", "SQL"] },
     { category: "FRAMEWORKS & LIBRARIES", skills: ["REACT", "NEXT.JS", "SOLIDJS", "EXPRESS", "FASTAPI", "SOCKET.IO", "PRISMA", "LANGCHAIN"] },
     { category: "MACHINE LEARNING", skills: ["PYTORCH", "SCIKIT-LEARN", "XGBOOST", "LSTM", "OLLAMA", "LLM APIS"] },
-    { category: "INFRASTRUCTURE & TOOLS", skills: ["DOCKER", "AWS", "KUBERNETES", "POSTGRESQL", "REDIS", "PROMETHEUS", "GRAFANA", "NX MONOREPO", "GIT"] },
+    { category: "INFRASTRUCTURE & TOOLS", skills: ["DOCKER", "AWS", "POSTGRESQL", "REDIS", "PROMETHEUS", "GRAFANA", "NX MONOREPO", "GIT"] },
     { category: "SPECIALIZED DOMAINS", skills: ["FRAMEWORK ENG.", "LSM TREES", "AI AGENTS", "ANOMALY DETECTION", "OCR", "SSR / HYDRATION", "EVENT SOURCING"] },
   ],
   focusAreas: [
