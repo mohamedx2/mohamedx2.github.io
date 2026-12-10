@@ -132,7 +132,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       description:
         "A chameleon product page for the Decathlon Digital challenge: layout, tone and features adapt to the item and to the shopper's level (beginner to expert). A rules engine personalises instantly in the browser; an optional LLM rewrite (OpenRouter or Claude, Zod-validated output) never invents product specs and falls back gracefully.",
       skills: ["Nx Monorepo", "React 19", "Vite", "Express", "Zod", "LLM", "Playwright"],
-      plate: "SMART DESC.",
+      image: { src: "/projects/smart-description.jpg", width: 1440, height: 1080 },
       links: [
         { label: "LIVE", url: "https://smart-description.vercel.app" },
         { label: "GITHUB", url: "https://github.com/mohamedx2/nuit-info-2026-decathlon-smart-description" },
@@ -146,7 +146,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       description:
         "The digital hub for LilTech 2026, a one-night student hackathon at Campus EPI organised by GDG on Campus EPI and the ISITCom Google Club. Covers team registration, personal QR badges and check-in, a server-validated Mini-CTF gate, per-track challenges, deadline-enforced submissions, jury scoring and live leaderboards.",
       skills: ["Next.js 16", "Express 5", "Prisma", "PostgreSQL", "Zod Contracts", "Nx", "Role-Based Access"],
-      plate: "LILTECH 26",
+      image: { src: "/projects/liltech.jpg", width: 800, height: 505, position: "left top" },
       links: [{ label: "GITHUB", url: "https://github.com/mohamedx2/liltech" }],
     },
     {
@@ -157,7 +157,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       description:
         "A breast-cancer diagnosis aid that knows when to abstain. Five models (logistic regression, SVM, random forest, XGBoost, MLP) feed a Platt-calibrated soft-voting ensemble with a three-way decision: benign, malignant, or refer to a doctor. 98.25% accuracy and 0.996 AUC on a held-out test set, rising to 99.04% on the 91% of cases it decides.",
       skills: ["scikit-learn", "XGBoost", "Calibration", "Explainability", "Flask", "Python"],
-      plate: "MEDITRUST",
+      image: { src: "/projects/meditrust.png", width: 800, height: 375, position: "right top" },
       links: [{ label: "GITHUB", url: "https://github.com/mohamedx2/meditrust" }],
     },
     {
