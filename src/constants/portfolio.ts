@@ -171,7 +171,10 @@ export const PORTFOLIO_DATA: PortfolioData = {
         isoDuration: "PT2M42S",
         uploadDate: "2026-11-20",
       },
-      links: [{ label: "GITHUB", url: "https://github.com/mohamedx2/liltech" }],
+      links: [
+        { label: "LIVE", url: "https://liltechsousse.com/" },
+        { label: "GITHUB", url: "https://github.com/mohamedx2/liltech" },
+      ],
     },
     {
       id: "meditrust",
